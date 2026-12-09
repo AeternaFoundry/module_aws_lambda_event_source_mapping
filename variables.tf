@@ -66,27 +66,31 @@ Optional:
     - source_access_configuration (block):
         - type (required)
         - uri (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     function_name                        = string
-    topics                               = optional(set(string))
-    tags_all                             = optional(map(string))
-    tags                                 = optional(map(string))
-    starting_position_timestamp          = optional(string)
-    starting_position                    = optional(string)
-    region                               = optional(string)
-    queues                               = optional(list(string))
-    parallelization_factor               = optional(number)
-    maximum_retry_attempts               = optional(number)
-    maximum_record_age_in_seconds        = optional(number)
-    maximum_batching_window_in_seconds   = optional(number)
-    kms_key_arn                          = optional(string)
-    function_response_types              = optional(set(string))
-    event_source_arn                     = optional(string)
-    enabled                              = optional(bool)
-    bisect_batch_on_function_error       = optional(bool)
     batch_size                           = optional(number)
+    bisect_batch_on_function_error       = optional(bool)
+    enabled                              = optional(bool)
+    event_source_arn                     = optional(string)
+    function_response_types              = optional(set(string))
+    kms_key_arn                          = optional(string)
+    maximum_batching_window_in_seconds   = optional(number)
+    maximum_record_age_in_seconds        = optional(number)
+    maximum_retry_attempts               = optional(number)
+    parallelization_factor               = optional(number)
+    queues                               = optional(list(string))
+    region                               = optional(string)
+    starting_position                    = optional(string)
+    starting_position_timestamp          = optional(string)
+    tags                                 = optional(map(string))
+    tags_all                             = optional(map(string))
+    topics                               = optional(set(string))
     tumbling_window_in_seconds           = optional(number)
     use_resource_timeout_for_propagation = optional(bool)
     amazon_managed_kafka_event_source_config = optional(object({
@@ -150,6 +154,11 @@ EOT
       type = string
       uri  = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

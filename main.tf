@@ -2,23 +2,23 @@ resource "aws_lambda_event_source_mapping" "lambda_event_source_mappings" {
   for_each = var.lambda_event_source_mappings
 
   function_name                        = each.value.function_name
-  topics                               = each.value.topics
-  tags_all                             = each.value.tags_all
-  tags                                 = each.value.tags
-  starting_position_timestamp          = each.value.starting_position_timestamp
-  starting_position                    = each.value.starting_position
-  region                               = each.value.region
-  queues                               = each.value.queues
-  parallelization_factor               = each.value.parallelization_factor
-  maximum_retry_attempts               = each.value.maximum_retry_attempts
-  maximum_record_age_in_seconds        = each.value.maximum_record_age_in_seconds
-  maximum_batching_window_in_seconds   = each.value.maximum_batching_window_in_seconds
-  kms_key_arn                          = each.value.kms_key_arn
-  function_response_types              = each.value.function_response_types
-  event_source_arn                     = each.value.event_source_arn
-  enabled                              = each.value.enabled
-  bisect_batch_on_function_error       = each.value.bisect_batch_on_function_error
   batch_size                           = each.value.batch_size
+  bisect_batch_on_function_error       = each.value.bisect_batch_on_function_error
+  enabled                              = each.value.enabled
+  event_source_arn                     = each.value.event_source_arn
+  function_response_types              = each.value.function_response_types
+  kms_key_arn                          = each.value.kms_key_arn
+  maximum_batching_window_in_seconds   = each.value.maximum_batching_window_in_seconds
+  maximum_record_age_in_seconds        = each.value.maximum_record_age_in_seconds
+  maximum_retry_attempts               = each.value.maximum_retry_attempts
+  parallelization_factor               = each.value.parallelization_factor
+  queues                               = each.value.queues
+  region                               = each.value.region
+  starting_position                    = each.value.starting_position
+  starting_position_timestamp          = each.value.starting_position_timestamp
+  tags                                 = each.value.tags
+  tags_all                             = each.value.tags_all
+  topics                               = each.value.topics
   tumbling_window_in_seconds           = each.value.tumbling_window_in_seconds
   use_resource_timeout_for_propagation = each.value.use_resource_timeout_for_propagation
 
@@ -144,6 +144,15 @@ resource "aws_lambda_event_source_mapping" "lambda_event_source_mappings" {
     content {
       type = source_access_configuration.value.type
       uri  = source_access_configuration.value.uri
+    }
+  }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
     }
   }
 }
